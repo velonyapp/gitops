@@ -27,7 +27,7 @@ spec:
 
       containers:
         - name: asset
-          image: ghcr.io/velonyapp/asset@sha256:c1ea18f28819dbf56418d8eb2a835c319f6763f4c0e535d9d533c4ca45691323
+          image: ghcr.io/velonyapp/asset@sha256:d43daddf427227dc986f152eec8d3b92f3a24dd9b25bf3d637f0b32bafb22645
           imagePullPolicy: Always
 
           resources:
