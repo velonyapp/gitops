@@ -19,42 +19,6 @@ spec:
 apiVersion: rabbitmq.com/v1beta1
 kind: Policy
 metadata:
-  name: asset.image.confirm.dlx
-spec:
-  name: asset.image.confirm.dlx
-  pattern: "^asset\\.image\\.confirm$"
-  applyTo: quorum_queues
-  definition:
-    dead-letter-exchange: app.dlx
-    dead-letter-routing-key: asset.image.confirm.dlq
-    delivery-limit: 5
-    delayed-retry-type: failed
-    delayed-retry-min: 1000
-    delayed-retry-max: 30000
-  rabbitmqClusterReference:
-    name: rabbitmq
----
-apiVersion: rabbitmq.com/v1beta1
-kind: Policy
-metadata:
-  name: asset.image.process.dlx
-spec:
-  name: asset.image.process.dlx
-  pattern: "^asset\\.image\\.process$"
-  applyTo: quorum_queues
-  definition:
-    dead-letter-exchange: app.dlx
-    dead-letter-routing-key: asset.image.process.dlq
-    delivery-limit: 5
-    delayed-retry-type: failed
-    delayed-retry-min: 1000
-    delayed-retry-max: 30000
-  rabbitmqClusterReference:
-    name: rabbitmq
----
-apiVersion: rabbitmq.com/v1beta1
-kind: Policy
-metadata:
   name: asset.image.delete.dlx
 spec:
   name: asset.image.delete.dlx

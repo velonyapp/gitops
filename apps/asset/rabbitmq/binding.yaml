@@ -14,30 +14,6 @@ spec:
 apiVersion: rabbitmq.com/v1beta1
 kind: Binding
 metadata:
-  name: asset.image.confirm
-spec:
-  source: app
-  destination: asset.image.confirm
-  destinationType: queue
-  routingKey: asset.image.confirm
-  rabbitmqClusterReference:
-    name: rabbitmq
----
-apiVersion: rabbitmq.com/v1beta1
-kind: Binding
-metadata:
-  name: asset.image.process
-spec:
-  source: app
-  destination: asset.image.process
-  destinationType: queue
-  routingKey: asset.image.process
-  rabbitmqClusterReference:
-    name: rabbitmq
----
-apiVersion: rabbitmq.com/v1beta1
-kind: Binding
-metadata:
   name: asset.image.delete
 spec:
   source: app
@@ -46,6 +22,7 @@ spec:
   routingKey: asset.image.delete
   rabbitmqClusterReference:
     name: rabbitmq
+
 ---
 # DLQ
 apiVersion: rabbitmq.com/v1beta1
@@ -57,30 +34,6 @@ spec:
   destination: asset.image.create.dlq
   destinationType: queue
   routingKey: asset.image.create.dlq
-  rabbitmqClusterReference:
-    name: rabbitmq
----
-apiVersion: rabbitmq.com/v1beta1
-kind: Binding
-metadata:
-  name: asset.image.confirm.dlq
-spec:
-  source: app.dlx
-  destination: asset.image.confirm.dlq
-  destinationType: queue
-  routingKey: asset.image.confirm.dlq
-  rabbitmqClusterReference:
-    name: rabbitmq
----
-apiVersion: rabbitmq.com/v1beta1
-kind: Binding
-metadata:
-  name: asset.image.process.dlq
-spec:
-  source: app.dlx
-  destination: asset.image.process.dlq
-  destinationType: queue
-  routingKey: asset.image.process.dlq
   rabbitmqClusterReference:
     name: rabbitmq
 ---
