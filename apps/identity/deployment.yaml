@@ -27,7 +27,7 @@ spec:
 
       containers:
         - name: identity
-          image: ghcr.io/velonyapp/identity@sha256:1f23a141f72f40b435facaa37182a8ae6e04b5386d072ebd5003da1de5a89111
+          image: ghcr.io/velonyapp/identity@sha256:0d2bbe0e9c7ec5064eae1d56a1539e14f50e60d2cd351de15972a7fb1968b209
           imagePullPolicy: Always
 
           resources:
