@@ -6,6 +6,10 @@ transport:
   http:
     address: "0.0.0.0:8011"
     timeout: 10s
+    allowed_origins:
+      - "https://api-docs.velony.app/"
+      - "https://velony.app/"
+      - "https://exp.velony.app/"
 
   grpc:
     address: "0.0.0.0:9011"
