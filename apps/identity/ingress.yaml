@@ -21,8 +21,29 @@ spec:
                 name: identity
                 port:
                   number: 80
-          - path: /v1/auth
-            pathType: Prefix
+          - path: /v1:register
+            pathType: Exact
+            backend:
+              service:
+                name: identity
+                port:
+                  number: 80
+          - path: /v1:login
+            pathType: Exact
+            backend:
+              service:
+                name: identity
+                port:
+                  number: 80
+          - path: /v1:authenticate
+            pathType: Exact
+            backend:
+              service:
+                name: identity
+                port:
+                  number: 80
+          - path: /v1:logout
+            pathType: Exact
             backend:
               service:
                 name: identity
