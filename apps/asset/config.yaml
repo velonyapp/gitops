@@ -1,6 +1,6 @@
 auth:
   upload_token:
-    secret: "${AUTH_UPLOAD_TOKEN_SECRET}"
+    secret: "${UPLOAD_TOKEN_SECRET}"
     ttl: 45s
 
 transport:
