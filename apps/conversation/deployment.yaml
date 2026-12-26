@@ -27,7 +27,7 @@ spec:
 
       containers:
         - name: conversation
-          image: ghcr.io/velonyapp/conversation@sha256:34a5c04785f17168058bac7cf42274c5b988fc9d4d1da3dcac7fd1e064f57d6b
+          image: ghcr.io/velonyapp/conversation@sha256:1f707807fa5b1789f95a29f41720b92d5d26071c12196ff2aab56c5265200217
           imagePullPolicy: Always
 
           resources:
