@@ -1,3 +1,8 @@
+auth:
+  upload_token:
+    secret: "${AUTH_UPLOAD_TOKEN_SECRET}"
+    ttl: 45s
+
 transport:
   http:
     address: "0.0.0.0:8010"
