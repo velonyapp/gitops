@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: debezium-rabbitmq
+  labels:
+    app: debezium-rabbitmq
+
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: debezium-rabbitmq
+
+  template:
+    metadata:
+      labels:
+        app: debezium-rabbitmq
+
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+        fsGroupChangePolicy: OnRootMismatch
+
+      containers:
+        - name: debezium-server
+          image: quay.io/debezium/server:3.5.0.Final
+
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+
+          env:
+            - name: DEBEZIUM_MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: infrastructure-secret
+                  key: DEBEZIUM_MYSQL_PASSWORD
+
+            - name: RABBITMQ_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-default-user
+                  key: username
+
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-default-user
+                  key: password
+
+          livenessProbe:
+            httpGet:
+              path: /q/health/live
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            failureThreshold: 3
+
+          readinessProbe:
+            httpGet:
+              path: /q/health/ready
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            failureThreshold: 3
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 384Mi
+            limits:
+              cpu: 500m
+              memory: 768Mi
+
+          volumeMounts:
+            - name: config
+              mountPath: /debezium/conf/application.properties
+              subPath: application.properties
+              readOnly: true
+
+            - name: data
+              mountPath: /debezium/data
+
+      volumes:
+        - name: config
+          configMap:
+            name: debezium-rabbitmq-config
+
+        - name: data
+          persistentVolumeClaim:
+            claimName: debezium-rabbitmq
