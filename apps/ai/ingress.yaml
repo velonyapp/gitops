@@ -1,0 +1,48 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: ai
+  labels:
+    app.kubernetes.io/name: ai
+    app.kubernetes.io/part-of: velony
+
+spec:
+  ingressClassName: traefik
+
+  rules:
+    - host: api.velony.app
+      http:
+        paths:
+          - path: /v1/models
+            pathType: Prefix
+            backend:
+              service:
+                name: ai
+                port:
+                  number: 80
+          - path: /v1/agents
+            pathType: Prefix
+            backend:
+              service:
+                name: ai
+                port:
+                  number: 80
+
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+
+metadata:
+  name: ai-users
+  labels:
+    app.kubernetes.io/name: ai
+    app.kubernetes.io/part-of: velony
+
+spec:
+  routes:
+    - kind: Rule
+      match: Host(`api.velony.app`) && PathRegexp(`^/v1/users/[^/]+/(models|agents)($|/|:)`)
+      services:
+        - name: ai
+          port: 80

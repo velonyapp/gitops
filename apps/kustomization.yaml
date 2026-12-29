@@ -6,5 +6,6 @@ namespace: velony
 resources:
   - identity
   - conversation
+  - ai
   - asset
   - email
