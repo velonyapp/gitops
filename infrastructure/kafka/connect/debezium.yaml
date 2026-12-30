@@ -15,6 +15,10 @@ spec:
   offsetStorageTopic: debezium-offsets
   statusStorageTopic: debezium-status
 
+  livenessProbe:
+    initialDelaySeconds: 180
+    timeoutSeconds: 5
+
   template:
     pod:
       imagePullSecrets:
