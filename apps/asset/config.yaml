@@ -1,7 +1,7 @@
-auth:
-  upload_token:
-    secret: "${UPLOAD_TOKEN_SECRET}"
-    ttl: 45s
+image:
+  upload_token_secret: "${UPLOAD_TOKEN_SECRET}"
+  upload_token_ttl: 45s
+  max_size_bytes: 10485760
 
 transport:
   http:
