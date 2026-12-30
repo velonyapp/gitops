@@ -19,6 +19,18 @@ spec:
     initialDelaySeconds: 180
     timeoutSeconds: 5
 
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+
+  jvmOptions:
+    "-Xms": 512m
+    "-Xmx": 1g
+
   template:
     pod:
       imagePullSecrets:
@@ -33,6 +45,14 @@ spec:
       type: docker
       image: ghcr.io/velonyapp/debezium:latest
       pushSecret: ghcr-push
+
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+      limits:
+        cpu: "1"
+        memory: 2Gi
 
     plugins:
       - name: debezium-mysql
