@@ -27,7 +27,7 @@ spec:
 
       containers:
         - name: ai
-          image: ghcr.io/velonyapp/ai@sha256:06d6b1767505e0248e3aae677e8660423c45284703628ad7bb778b1fa0abd041
+          image: ghcr.io/velonyapp/ai@sha256:ace82e692b431053af140e1f75dd669a589a41670250e64dda3d6d13ade19193
           imagePullPolicy: Always
 
           resources:
